@@ -6,7 +6,6 @@ import Image from "next/image";
 import Deals from "@/components/Deals";
 import Component from "@/components/component";
 
-
 export default function ProductsPage() {
 	const products = [
 		{ id: 1, img: image1 },

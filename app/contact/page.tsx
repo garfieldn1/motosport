@@ -1,14 +1,26 @@
 import React from "react";
 import Component from '../../components/component'
 import Component2 from '../../components/component2'
+import { useForm } from 'react-hook-form';
+
+interface ContactFormData {
+	name: string;
+	email: string;
+	message: string;
+}
 
 export default function ContactPage() {
+
+	const { register, handleSubmit } = useForm<ContactFormData>();
+	const onSubmit = (data: ContactFormData) => {
+		console.log("Form data:", data);
+	};
 	return (
 		<main className="container mx-auto py-8 px-4">
 
 			<div className="relative w-full max-w-[950px] mx-auto p-8 font-sans bg-white select-none">
 
- 				<div className="text-center max-w-[720px] mx-auto mb-16 relative z-10">
+				<div className="text-center max-w-[720px] mx-auto mb-16 relative z-10">
 					<h2 className="text-[44px] md:text-[52px] font-black italic text-black mb-3 tracking-wide leading-tight">
 						Get in Touch with Us
 					</h2>
@@ -35,12 +47,17 @@ export default function ContactPage() {
 						</div>
 					</div>
 
-					<form className="relative z-10 w-full bg-[#353054] rounded-[35px] p-6 md:p-7 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] flex flex-col gap-[18px] border border-[#443f66] mt-6">
+					{/* Formaga onSubmit hodisasi ulandi */}
+					<form
+						onSubmit={handleSubmit(onSubmit)}
+						className="relative z-10 w-full bg-[#353054] rounded-[35px] p-6 md:p-7 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] flex flex-col gap-[18px] border border-[#443f66] mt-6"
+					>
 
 						<div className="w-full">
 							<input
 								type="text"
 								placeholder="Name"
+								{...register("name")}
 								className="w-full bg-[#6E5576] placeholder-white text-white font-black italic px-6 py-[14px] rounded-xl outline-none border border-transparent focus:border-[#ffb076] transition-all text-lg tracking-wide shadow-inner"
 							/>
 						</div>
@@ -49,6 +66,7 @@ export default function ContactPage() {
 							<input
 								type="email"
 								placeholder="Email"
+								{...register("email")}
 								className="w-full bg-[#6E5576] placeholder-white text-white font-black italic px-6 py-[14px] rounded-xl outline-none border border-transparent focus:border-[#ffb076] transition-all text-lg tracking-wide shadow-inner"
 							/>
 						</div>
@@ -57,6 +75,7 @@ export default function ContactPage() {
 							<textarea
 								placeholder="Message"
 								rows={4}
+								{...register("message")}
 								className="w-full bg-[#6E5576] placeholder-white text-white font-black italic px-6 py-[14px] rounded-xl outline-none border border-transparent focus:border-[#ffb076] transition-all text-lg tracking-wide resize-none shadow-inner h-[110px]"
 							></textarea>
 						</div>

@@ -1,26 +1,365 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.nav-links {
+  font-size: 20px;
+  gap: 40px;
+  margin-left: 3%;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.header {
+  margin-bottom: 5%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+
+button:hover {
+  cursor: pointer;
+}
+
+
+.swiper-button-prev,
+.swiper-button-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+.swiper-button-prev {
+  left: 24px;
+}
+
+.swiper-button-next {
+  right: 24px;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.swiper-pagination {
+  bottom: 28px !important;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.swiper-pagination-bullet {
+  width: 46px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.6);
+  opacity: 1;
+  margin: 0 6px !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: rgba(148, 163, 184, 0.95);
+}
+
+.title {
+  font-size: 64px;
+  font-weight: 600;
+  text-align: center;
+  justify-self: center;
+  width: 100%;
+}
+
+.ferrari {
+  margin-left: 10%;
+  overflow: hidden;
+  width: 80%;
+  height: 10%;
+}
+
+.fertitle {
+  font-size: 24px;
+  font-weight: 400;
+  justify-self: center;
+  text-align: center;
+  margin-bottom: 2%;
+  margin-top: 2%;
+}
+
+.longtext {
+  width: 80%;
+  justify-self: center;
+  margin-bottom: 1%;
+  margin-top: 1%;
+}
+
+.mapdiv {
+  display: flex !important;
+  justify-content: center;
+  margin-top: 10%;
+}
+
+.maptitle {
+  font-size: 48px;
+  font-weight: 700;
+  width: 645px;
+  /* width: 61%;   */
+  text-align: center;
+  display: flex;
+  margin-bottom: 1%;
+}
+
+.maptexts {
+  width: 615px;
+  margin-left: 20px;
+  font-size: 15px;
+  margin-bottom: 2%;
+}
+
+.carrds {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5%;
+  gap: 20px;
+}
+
+.main-card {
+  width: 450px;
+  background-color: #cccccc;
+  border-radius: 40px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.image-container {
+  width: 100%;
+  height: 350px;
+  position: relative;
+  border-radius: 35px;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 15px 30px;
+  box-sizing: border-box;
+}
+
+.track-ready {
+  background-color: #5d587e;
+  top: 30px;
+  right: 0;
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px;
+}
+
+.premium-quality {
+  background-color: #98386b;
+  bottom: 40px;
+  left: 0;
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+
+.content-section {
+  background-color: #ffbe87;
+  margin-top: -50px;
+  position: relative;
+  z-index: 10;
+  border-radius: 35px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.content-section h1 {
+  color: white;
+  font-size: 2.3rem;
+  margin: 0 0 20px 0;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.content-section p {
+  color: white;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 600;
+}
+
+main div {
+  animation: pageSlideUp 1s ease-out both;
+}
+
+@keyframes pageSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.anyany {
+  font-size: 64px;
+  font-weight: 700;
+  width: 645px;
+  text-align: center;
+  justify-self: center;
+  display: flex;
+  margin-top: 15%;
+}
+
+.anyp {
+  font-size: 24px;
+  font-weight: bold;
+  width: 60%;
+  justify-self: center;
+  text-align: center;
+  display: flex;
+  margin-bottom: 5%;
+}
+
+.gallery {
+  justify-self: center;
+  width: 1350px;
+  height: auto;
+}
+
+.anyh1 {
+  font-size: 64px;
+  font-weight: 700;
+  text-align: center;
+  justify-self: center;
+  display: flex;
+}
+
+.anypp {
+  font-size: 24px;
+  font-weight: bold;
+  justify-self: center;
+  text-align: center;
+  display: flex;
+  width: 60%;
+}
+
+.logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 3%;
+}
+
+.footer {
+  background-color: #2C2850;
+  height: 340px;
+  margin-top: 10%;
+  color: white;
+  padding: 5%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.fh {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.fp {
+  font-size: 16px;
+  margin-bottom: 2%;
+}
+
+.flinks {
+  display: grid;
+  font-size: 20px;
+}
+
+.flinks a:hover {
+  text-decoration: underline;
+}
+
+.ff {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.finput {
+  width: 507px;
+  height: 72px;
+  border-radius: 50px;
+  padding-left: 10px;
+  background-color: #FFB171;
+}
+
+.proh1 {
+  font-size: 64px;
+  font-weight: 700;
+  text-align: center;
+  justify-self: center;
+  display: flex;
+}
+
+.prop {
+  font-size: 24px;
+  text-align: center;
+  display: flex;
+  font-weight: 600;
+  width: 60%;
+  margin-left: 20%;
+}
+
+
+.carcards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 25px;
+  justify-self: center;
+}
+
+.deals {
+  justify-self: center;
+  margin-top: 100px;
+}
+
+.mazda {
+  width: 1000px;
+  margin-top: 33px;
+}
+
+.component {
+  margin-top: 100px;
+}
+
+.blog-images {
+  width: 595px;
+  height: 357px;
+}
+
+.gap{
+  height: 100px;
+}
+
+.forma{
+  margin-bottom: 30px;
 }
